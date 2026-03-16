@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Iron Line Services LLC — Federal government contractor specializing in equipment hauling, IT solutions, and data analytics. Based in Dickinson, North Dakota.">
+<title>Iron Line Services LLC | Specialized Transportation & IT Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d2137;
+  --navy-light: #1a3d5c;
+  --navy-mid: #234e6f;
+  --red: #c41e3a;
+  --red-light: #e8424a;
+  --steel: #3a5a7c;
+  --light-bg: #f4f7fa;
+  --white: #ffffff;
+  --text: #2c3e50;
+  --text-light: #5a6d7e;
+  --border: #dfe6ee;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); line-height: 1.6; }
+/* Navigation */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(13, 33, 55, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0 48px;
+  transition: all 0.3s;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.nav-logo {
+  font-size: 20px; font-weight: 800; color: #fff;
+  text-decoration: none; letter-spacing: 1px; text-transform: uppercase;
+}
+.nav-logo span { color: var(--red-light); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.75); text-decoration: none;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  background: var(--red); color: #fff !important; padding: 10px 24px;
+  border-radius: 6px; font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--red-light) !important; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, var(--navy-mid) 100%);
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 48px 80px;
+}
+.hero::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: linear-gradient(135deg, transparent 30%, rgba(196,30,58,0.06) 70%);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--navy), transparent);
+}
+.hero-grid {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center;
+}
+.hero-content h1 {
+  font-size: 52px; font-weight: 900; color: #fff;
+  line-height: 1.1; margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero-content h1 span { color: var(--red-light); }
+.hero-content p {
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  line-height: 1.7; margin-bottom: 36px; max-width: 520px;
+}
+.hero-badges { display: flex; gap: 12px; margin-bottom: 36px; flex-wrap: wrap; }
+.hero-badge {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 16px; border-radius: 6px;
+  font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 500;
+}
+.hero-badge strong { color: var(--red-light); }
+.hero-btns { display: flex; gap: 16px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 8px;
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: all 0.2s; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(196,30,58,0.3); }
+.btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+/* Hero stats */
+.hero-stats { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.stat-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 28px; backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(196,30,58,0.3); }
+.stat-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.stat-icon svg { width: 22px; height: 22px; }
+.stat-icon-hauling { background: rgba(196,30,58,0.15); }
+.stat-icon-hauling svg { fill: var(--red-light); }
+.stat-icon-it { background: rgba(79,140,255,0.15); }
+.stat-icon-it svg { fill: #4f8cff; }
+.stat-card h3 { font-size: 16px; color: #fff; margin-bottom: 6px; font-weight: 700; }
+.stat-card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+/* Section base */
+section { padding: 100px 48px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-size: 12px; font-weight: 700; color: var(--red);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+}
+.section-title {
+  font-size: 36px; font-weight: 800; color: var(--navy);
+  line-height: 1.2; margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: 16px; color: var(--text-light); max-width: 600px; line-height: 1.7;
+}
+
+/* Services */
+#services { background: var(--light-bg); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 48px;
+}
+.service-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px; position: relative;
+  transition: all 0.3s; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--red); transform: scaleX(0);
+  transition: transform 0.3s; transform-origin: left;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.service-icon svg { width: 24px; height: 24px; }
+.service-icon-dark { background: var(--navy); }
+.service-icon-dark svg { fill: var(--red-light); }
+.service-icon-red { background: rgba(196,30,58,0.1); }
+.service-icon-red svg { fill: var(--red); }
+.service-icon-blue { background: rgba(79,140,255,0.1); }
+.service-icon-blue svg { fill: #4f8cff; }
+.service-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.service-card p { font-size: 14px; color: var(--text-light); line-height: 1.65; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.service-tag {
+  background: var(--light-bg); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 4px;
+  font-size: 11px; font-weight: 500; color: var(--steel);
+}
+
+/* NAICS */
+#naics { background: #fff; }
+.naics-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 48px;
+}
+.naics-card {
+  background: var(--light-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 24px; text-align: center;
+  transition: all 0.2s;
+}
+.naics-card:hover { border-color: var(--red); }
+.naics-code {
+  font-size: 28px; font-weight: 800; color: var(--navy);
+  margin-bottom: 6px;
+}
+.naics-desc { font-size: 13px; color: var(--text-light); font-weight: 500; }
+
+/* Why section */
+#why { background: var(--navy); color: #fff; }
+#why .section-label { color: var(--red-light); }
+#why .section-title { color: #fff; }
+#why .section-subtitle { color: rgba(255,255,255,0.6); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 24px; margin-top: 48px;
+}
+.why-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 28px; display: flex; gap: 16px;
+  transition: all 0.3s;
+}
+.why-card:hover { background: rgba(255,255,255,0.07); }
+.why-num {
+  font-size: 32px; font-weight: 900; color: var(--red-light);
+  min-width: 48px; line-height: 1;
+}
+.why-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.why-card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* Contact */
+#contact { background: var(--light-bg); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; margin-top: 48px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-item { display: flex; gap: 16px; align-items: flex-start; }
+.contact-icon {
+  width: 44px; height: 44px; background: var(--navy);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 20px; height: 20px; fill: var(--red-light); }
+.contact-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.contact-item p { font-size: 14px; color: var(--text-light); }
+.contact-item a { color: var(--steel); text-decoration: none; }
+.contact-item a:hover { color: var(--red); }
+.contact-cta {
+  background: var(--navy); border-radius: 16px; padding: 40px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-cta h3 { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+.contact-cta p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 24px; }
+.contact-cta .btn-primary { display: inline-flex; width: fit-content; }
+
+/* Footer */
+footer {
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 40px 48px 32px; color: rgba(255,255,255,0.4); font-size: 13px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo { font-weight: 700; color: rgba(255,255,255,0.7); font-size: 15px; }
+.footer-logo span { color: var(--red-light); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  section { padding: 60px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .naics-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span>Iron Line</span> Services</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#naics">NAICS Codes</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badges">
+        <div class="hero-badge"><strong>SBA</strong> Eligible Small Business</div>
+        <div class="hero-badge"><strong>SAM.gov</strong> Registered</div>
+        <div class="hero-badge"><strong>ND</strong> Based</div>
+      </div>
+      <h1>Federal Contracting.<br><span>Dual Capability.</span></h1>
+      <p>Iron Line Services LLC delivers specialized freight transportation and IT solutions to federal agencies. Based in western North Dakota, we bring operational agility and deep technical expertise to every contract.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-hauling">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <h3>Equipment Hauling</h3>
+        <p>Heavy equipment, military vehicles, and oversized loads across the Northern Plains and nationwide.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-it">
+          <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        </div>
+        <h3>IT & Data Analytics</h3>
+        <p>Custom software, ML pipelines, data engineering, and cloud infrastructure for federal missions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Do</div>
+    <div class="section-title">Two Verticals. One Contractor.</div>
+    <div class="section-subtitle">Iron Line serves federal agencies across both physical logistics and digital infrastructure — a unique combination that enables cross-domain contract support.</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon service-icon-dark">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <h3>Heavy Equipment Transport</h3>
+        <p>Specialized freight trucking for construction machinery, military vehicles, industrial equipment, and oversized loads. Lowboy, RGN, flatbed, and step-deck configurations.</p>
+        <div class="service-tags">
+          <span class="service-tag">NAICS 484230</span>
+          <span class="service-tag">NAICS 484220</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon service-icon-blue">
+          <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        </div>
+        <h3>Software & Data Engineering</h3>
+        <p>Custom application development, data pipeline architecture, database design and migration, API development, and cloud infrastructure deployment.</p>
+        <div class="service-tags">
+          <span class="service-tag">NAICS 541511</span>
+          <span class="service-tag">NAICS 541512</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon service-icon-red">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+        </div>
+        <h3>Analytics & Consulting</h3>
+        <p>Machine learning model development, quantitative analysis, algorithmic systems, predictive modeling, and management consulting for data-driven federal programs.</p>
+        <div class="service-tags">
+          <span class="service-tag">NAICS 541611</span>
+          <span class="service-tag">NAICS 518210</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAICS Codes -->
+<section id="naics">
+  <div class="section-inner">
+    <div class="section-label">Certifications & Codes</div>
+    <div class="section-title">NAICS Codes</div>
+    <div class="section-subtitle">Registered across six NAICS codes spanning transportation and information technology.</div>
+    <div class="naics-grid">
+      <div class="naics-card">
+        <div class="naics-code">484230</div>
+        <div class="naics-desc">Specialized Freight Trucking, Long-Distance</div>
+      </div>
+      <div class="naics-card">
+        <div class="naics-code">484220</div>
+        <div class="naics-desc">Specialized Freight Trucking, Local</div>
+      </div>
+      <div class="naics-card">
+        <div class="naics-code">541511</div>
+        <div class="naics-desc">Custom Computer Programming Services</div>
+      </div>
+      <div class="naics-card">
+        <div class="naics-code">541512</div>
+        <div class="naics-desc">Computer Systems Design Services</div>
+      </div>
+      <div class="naics-card">
+        <div class="naics-code">541611</div>
+        <div class="naics-desc">Admin / General Management Consulting</div>
+      </div>
+      <div class="naics-card">
+        <div class="naics-code">518210</div>
+        <div class="naics-desc">Data Processing, Hosting & Related Services</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Iron Line -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Why Iron Line</div>
+    <div class="section-title">Built Different</div>
+    <div class="section-subtitle">We combine capabilities that most contractors can't — and we do it with less overhead, faster turnaround, and direct owner involvement.</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div>
+          <h3>Dual-Vertical Contractor</h3>
+          <p>Specialized freight and IT/data analytics under one entity. We support missions across both physical logistics and digital infrastructure.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div>
+          <h3>Small Business Advantage</h3>
+          <p>SBA-eligible with competitive pricing, minimal overhead, and the agility to mobilize fast. Ideal for set-aside and simplified acquisition contracts.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div>
+          <h3>Northern Plains Presence</h3>
+          <p>Based in Dickinson, ND — an underserved federal contracting region. Proximity to military installations across the Northern Plains and nationwide reach.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div>
+          <h3>Deep Technical Expertise</h3>
+          <p>Owner brings production-grade ML engineering, quantitative data analysis, and full-stack development skills directly to every project.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div>
+          <h3>Owner-Operated</h3>
+          <p>No layers of management or account reps. The owner is on every call, every deliverable, every decision. Direct accountability from start to finish.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <div>
+          <h3>Technology-Driven</h3>
+          <p>Proprietary contract intelligence systems for opportunity identification, bid optimization, and performance tracking. We practice what we sell.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get Started</div>
+    <div class="section-title">Work With Us</div>
+    <div class="section-subtitle">Whether you need heavy equipment moved or a data platform built, we're ready to support your mission.</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>10315 Highway 10<br>Dickinson, ND 58601</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:colew1996@gmail.com">colew1996@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          </div>
+          <div>
+            <h4>Business Details</h4>
+            <p>EIN: 41-4909883<br>DUNS/UEI: Pending<br>CAGE Code: Pending</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div>
+            <h4>Service Region</h4>
+            <p>ND, SD, MT, MN, WY & Nationwide</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <h3>Ready to start a conversation?</h3>
+        <p>We're actively seeking micro-purchase, simplified acquisition, and small business set-aside contract opportunities across both our transportation and IT verticals. Reach out to discuss how Iron Line can support your agency's mission.</p>
+        <a href="mailto:colew1996@gmail.com" class="btn btn-primary">Email Us Today</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span>Iron Line</span> Services LLC</div>
+    <div>&copy; 2026 Iron Line Services LLC. All rights reserved. Dickinson, North Dakota.</div>
+  </div>
+</footer>
+
+</body>
+</html>
